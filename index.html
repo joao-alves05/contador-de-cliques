@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contador React Simples</title>
+  
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <style>
+    /* Estilos Mínimos */
+    body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+    button { padding: 10px 15px; font-size: 16px; cursor: pointer; }
+    p { font-size: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const Contador = () => {
+      // Usa o hook useState do React
+      const [count, setCount] = React.useState(0);
+
+      // Função de Incremento
+      const incrementarContador = () => {
+        setCount(count + 1);
+      };
+
+      return (
+        <div>
+          {/* Exibe o contador */}
+          <p>Contador: {count}</p>
+          
+          {/* Botão de clique */}
+          <button onClick={incrementarContador}>
+            Clique
+          </button>
+        </div>
+      );
+    };
+
+    // Renderiza o componente Contador no elemento com id 'root'
+    const rootElement = document.getElementById('root');
+    ReactDOM.createRoot(rootElement).render(<Contador />);
+  </script>
+
+</body>
+</html>
